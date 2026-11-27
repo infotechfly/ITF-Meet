@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="img/Logo.png" type="image/png">
+  <title>{app} – Meeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/meet.css" />
+</head>
+<body class="meet">
+
+  <!-- 1. Pre-join -->
+  <section class="pre" id="pre">
+    <div class="card pre-card">
+      <div class="m-brand"><span class="logo" data-logo></span><span data-app-name>ITF Meet</span></div>
+      <h1>Ready to join?</h1>
+      <p class="muted sub"><span id="preHost"></span> · <code id="preCode"></code></p>
+      <div id="nameBox">
+        <label class="lbl" for="nameIn">Your full name</label>
+        <input class="input" id="nameIn" maxlength="60" placeholder="Enter your full name" autocomplete="name" />
+      </div>
+      <p id="asName" class="muted" style="font-weight:600"></p>
+      <div class="toggles">
+        <label><input type="checkbox" id="tMic" checked> Microphone on</label>
+        <label><input type="checkbox" id="tCam" checked> Camera on</label>
+      </div>
+      <p class="form-error" id="preErr" role="alert"></p>
+      <button class="btn btn-block" id="joinBtn">Join meeting</button>
+      <p class="muted center small" style="margin-top:12px">Guests only need a name. No account required.</p>
+    </div>
+  </section>
+
+  <!-- 2. Waiting -->
+  <section class="pre hidden" id="wait">
+    <div class="card pre-card center">
+      <div class="spinner"></div>
+      <h2 id="waitT">Connecting…</h2>
+      <p class="muted small">Please keep this page open.</p>
+      <button class="btn o sm" id="waitCancel" style="margin-top:14px">Cancel</button>
+    </div>
+  </section>
+
+  <!-- 3. Message / error / ended -->
+  <section class="pre hidden" id="msg">
+    <div class="card pre-card center">
+      <h2 id="msgT"></h2>
+      <p class="muted" id="msgS"></p>
+      <div class="row" style="justify-content:center">
+        <a class="btn o" href="dashboard.html">Home</a>
+        <button class="btn" id="rejoinBtn">Rejoin</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Room -->
+  <section class="room hidden" id="room">
+    <header class="rtop">
+      <div class="rt-l"><span class="logo" data-logo style="width:30px;height:30px"></span><code id="rCode"></code>
+        <button class="chip" id="copyLink" title="Copy meeting link">Copy link</button></div>
+      <div class="rt-r">
+        <select class="chip host-only hidden" id="modeSel" title="Who can join">
+          <option value="open">Anyone with link</option>
+          <option value="ask">Host admits each person</option>
+        </select>
+        <span class="chip" id="modeTxt"></span>
+      </div>
+    </header>
+
+    <div class="notes" id="notes"></div>
+
+    <div class="rbody">
+      <div class="stage" id="stage"></div>
+
+      <aside class="side hidden" id="side">
+        <div class="side-tabs">
+          <button data-p="chat" class="active">Chat <i class="dot hidden" id="unread"></i></button>
+          <button data-p="people">People <span id="pCount"></span></button>
+          <button class="x" id="sideX" aria-label="Close">&times;</button>
+        </div>
+        <div class="pane" id="paneChat">
+          <div class="msgs" id="msgs"></div>
+          <form class="send" id="chatForm"><input class="input" id="chatIn" placeholder="Message everyone…" maxlength="500" autocomplete="off" /><button class="btn sm">Send</button></form>
+        </div>
+        <div class="pane hidden" id="panePeople"><div class="plist" id="plist"></div></div>
+      </aside>
+    </div>
+
+    <footer class="bar">
+      <button class="cb" id="bMic" title="Mute / unmute"></button>
+      <button class="cb" id="bCam" title="Camera on / off"></button>
+      <button class="cb" id="bScr" title="Share screen"></button>
+      <button class="cb" id="bChat" title="Chat"></button>
+      <button class="cb" id="bPeople" title="People"></button>
+      <button class="cb red" id="bLeave">Leave</button>
+      <button class="cb red host-only hidden" id="bEnd">End for all</button>
+    </footer>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/meet.js"></script>
+</body>
+</html>

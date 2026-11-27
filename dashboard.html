@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="img/Logo.png" type="image/png">
+  <title>{app} – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/meet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <a class="brand" href="dashboard.html">
+        <span class="logo" data-logo style="width:38px;height:38px"></span>
+        <span><span data-app-name>ITF Meet</span><small data-tagline></small></span>
+      </a>
+      <div class="tools">
+        <span class="badge">Dashboard</span>
+        <button class="ib" data-theme-toggle aria-label="Dark / light mode"></button>
+        <div class="profile">
+          <button class="ib avatar" id="profileBtn" aria-label="Profile menu">?</button>
+          <div class="menu hidden" id="profileMenu">
+            <div class="menu-info"><b id="uName"></b><span id="uEmail"></span></div>
+            <a class="menu-item plain" href="profile.html">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              My profile
+            </a>
+            <button class="menu-item" id="logoutBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="hero">
+      <span class="tag">Dashboard</span>
+      <h1 id="welcome">Welcome 👋</h1>
+      <p id="welcomeSub">Loading your account…</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Start a meeting</h3>
+        <p class="muted">Create a link and share it. Guests only need to enter their name.</p>
+        <select class="input" id="modeSel">
+          <option value="open">Anyone with the link can join</option>
+          <option value="ask">I admit each person (ask host)</option>
+        </select>
+        <div class="row"><button class="btn" id="newBtn">New meeting</button></div>
+        <div class="ready hidden" id="ready">
+          <div><span class="muted small">Meeting link</span><br><code id="meetLink"></code></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn o sm" id="copyBtn">Copy</button>
+            <button class="btn o sm" id="shareBtn">Share</button>
+            <a class="btn sm" id="startBtn" href="#">Start now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Join a meeting</h3>
+        <p class="muted">Paste a meeting link or code.</p>
+        <div class="row">
+          <input class="input" id="joinCode" placeholder="abc-defg-hij or full link" autocomplete="off" />
+          <button class="btn" id="joinBtn">Join</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><b id="stCount">0</b><span>Your active meetings</span></div>
+      <div class="stat"><b>3 days</b><span>Link lifetime when host is away</span></div>
+    </section>
+
+    <div class="section-head"><h2>Your meetings</h2><span class="muted small">Expired links are deleted automatically</span></div>
+    <section class="meet-list" id="meetings"><p class="muted small">Loading…</p></section>
+
+    <p class="muted small foot">© <span class="yr"></span> <a class="foot-link" href="https://www.infotechfly.com/" target="_blank" rel="noopener noreferrer">Info Tech Fly</a> · <span data-app-name>ITF Meet</span> dashboard</p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

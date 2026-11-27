@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="img/Logo.png" type="image/png">
+  <title>{app} – Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth">
+    <!-- Brand side (desktop) -->
+    <aside class="auth-side">
+      <div class="side-brand"><span class="logo" data-logo></span><span data-app-name>ITF Meet</span></div>
+      <div class="side-body">
+        <h2>ITF Meet.<br><span class="grad">Do meetings, better.</span></h2>
+        <div class="ai-box"><span class="spark">&#10022;</span><div class="typed-line"><span id="typed"></span><i class="caret"></i></div></div>
+      </div>
+      <div class="side-foot">© <span class="yr"></span> <a class="foot-link" href="https://www.infotechfly.com/" target="_blank" rel="noopener noreferrer">Info Tech Fly</a>. All rights reserved.</div>
+    </aside>
+
+    <!-- Form side -->
+    <main class="auth-main">
+      <button class="ib theme-fab" data-theme-toggle aria-label="Dark / light mode"></button>
+
+      <div class="auth-card">
+        <div class="m-brand"><span class="logo" data-logo></span><span data-app-name>ITF Meet</span></div>
+
+        <!-- Login / Sign Up tabs -->
+        <div class="tabs" id="tabs" role="tablist">
+          <button type="button" data-tab="login" class="active" role="tab">Login</button>
+          <button type="button" data-tab="signup" role="tab">Sign Up</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="loginForm" autocomplete="on" novalidate>
+          <h1>Welcome back</h1>
+          <p class="muted sub">Login to continue to <span data-app-name>ITF Meet</span>.</p>
+
+          <label class="lbl" for="email">Email</label>
+          <input class="input" id="email" type="email" placeholder="you@example.com" required autocomplete="username" />
+
+          <label class="lbl" for="password">Password</label>
+          <div class="pass-wrap">
+            <input class="input" id="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="pass-toggle" data-target="password" aria-label="Show password"></button>
+          </div>
+
+          <div class="fp-row"><button type="button" class="link" id="forgotLink">Forgot password?</button></div>
+
+          <p class="form-error" id="err1" role="alert"></p>
+          <button class="btn btn-block" id="loginBtn" type="submit">Login</button>
+          <p class="muted center small" style="margin-top:14px">We'll email you a 6-character code to confirm it's you.</p>
+        </form>
+
+        <!-- SIGN UP -->
+        <form id="signupForm" class="hidden" autocomplete="on" novalidate>
+          <h1>Create account</h1>
+          <p class="muted sub">Join <span data-app-name>ITF Meet</span> in less than a minute.</p>
+
+          <label class="lbl" for="suName">Full name</label>
+          <input class="input" id="suName" type="text" placeholder="Your full name" required maxlength="100" autocomplete="name" />
+
+          <label class="lbl" for="suEmail">Email</label>
+          <input class="input" id="suEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+
+          <label class="lbl" for="suPass">Password</label>
+          <div class="pass-wrap">
+            <input class="input" id="suPass" type="password" placeholder="Minimum 8 characters" required maxlength="100" autocomplete="new-password" />
+            <button type="button" class="pass-toggle" data-target="suPass" aria-label="Show password"></button>
+          </div>
+          <div class="strength" id="strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="muted small strength-txt" id="strengthTxt">Use 8+ characters with letters, numbers &amp; symbols.</p>
+
+          <p class="form-error" id="err3" role="alert"></p>
+          <button class="btn btn-block" id="signupBtn" type="submit">Create Account</button>
+          <p class="muted center small" style="margin-top:14px">We'll email you a 6-character code to verify your account.</p>
+        </form>
+
+        <!-- FORGOT PASSWORD -->
+        <form id="forgotForm" class="hidden" autocomplete="on" novalidate>
+          <h1>Forgot password?</h1>
+          <p class="muted sub">Enter your account email. We'll send a 6-character code so you can set a new password.</p>
+          <label class="lbl" for="fpEmail">Email</label>
+          <input class="input" id="fpEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+          <p class="form-error" id="err4" role="alert"></p>
+          <button class="btn btn-block" id="forgotBtn" type="submit">Send code</button>
+          <button class="btn o btn-block" id="forgotBack" type="button" style="margin-top:10px">Back to login</button>
+        </form>
+
+        <!-- RESET PASSWORD (after OTP) -->
+        <form id="resetForm" class="hidden" autocomplete="off" novalidate>
+          <h1>Set new password</h1>
+          <p class="muted sub">Code verified. Choose a new password for your account.</p>
+          <label class="lbl" for="rsPass">New password</label>
+          <div class="pass-wrap">
+            <input class="input" id="rsPass" type="password" placeholder="Minimum 8 characters" maxlength="100" autocomplete="new-password" />
+            <button type="button" class="pass-toggle" data-target="rsPass" aria-label="Show password"></button>
+          </div>
+          <div class="strength" id="strength2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="muted small strength-txt" id="strengthTxt2">Use 8+ characters with letters, numbers &amp; symbols.</p>
+          <label class="lbl" for="rsPass2">Confirm password</label>
+          <div class="pass-wrap">
+            <input class="input" id="rsPass2" type="password" placeholder="Re-enter new password" maxlength="100" autocomplete="new-password" />
+            <button type="button" class="pass-toggle" data-target="rsPass2" aria-label="Show password"></button>
+          </div>
+          <p class="form-error" id="err5" role="alert"></p>
+          <button class="btn btn-block" id="resetBtn" type="submit">Update password</button>
+          <button class="btn o btn-block" id="resetBack" type="button" style="margin-top:10px">Back to login</button>
+        </form>
+
+        <!-- OTP -->
+        <form id="codeForm" class="hidden" autocomplete="off" novalidate>
+          <div class="otp-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
+          </div>
+          <h1 class="center">Check your email</h1>
+          <p class="muted center sub">We sent a 6-character code to<br><b id="sentTo" style="color:var(--tx)"></b></p>
+
+          <div class="otp" id="otp" aria-label="6 character verification code">
+            <input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+            <input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1" aria-label="Digit 2" />
+            <input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1" aria-label="Digit 3" />
+            <input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1" aria-label="Digit 4" />
+            <input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1" aria-label="Digit 5" />
+            <input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1" aria-label="Digit 6" />
+          </div>
+          <div class="otp-meta">
+            <span>Expires in <b id="expiry">5:00</b></span>
+            <button type="button" class="link" id="resendBtn">Resend code</button>
+          </div>
+
+          <p class="form-error center" id="err2" role="alert"></p>
+          <button class="btn btn-block" id="verifyBtn" type="submit">Verify &amp; Continue</button>
+          <button class="btn o btn-block" id="backBtn" type="button" style="margin-top:10px">Back</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+  (function () {
+    var L = ["Great meetings start with a single link.", "Every big idea begins with a conversation.", "Connect with your team, anywhere.", "Dream it. Discuss it. Do it.", "Small talk today, big success tomorrow.", "Collaborate boldly. Meet smartly."];
+    var el = document.getElementById("typed"); if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = L[0]; return; }
+    var i = 0, j = 0, del = false;
+    (function tick() {
+      var s = L[i]; j += del ? -1 : 1; el.textContent = s.slice(0, j);
+      var d = del ? 26 : 55;
+      if (!del && j === s.length) { del = true; d = 1700; }
+      else if (del && j === 0) { del = false; i = (i + 1) % L.length; d = 450; }
+      setTimeout(tick, d);
+    })();
+  })();
+  </script>
+</body>
+</html>

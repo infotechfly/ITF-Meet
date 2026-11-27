@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="img/Logo.png" type="image/png">
+  <title>{app} – My Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <a class="brand" href="dashboard.html">
+        <span class="logo" data-logo style="width:38px;height:38px"></span>
+        <span><span data-app-name>ITF Meet</span><small data-tagline></small></span>
+      </a>
+      <div class="tools">
+        <a class="btn o sm" href="dashboard.html">← Dashboard</a>
+        <button class="ib" data-theme-toggle aria-label="Dark / light mode"></button>
+        <div class="profile">
+          <button class="ib avatar" id="profileBtn" aria-label="Profile menu">?</button>
+          <div class="menu hidden" id="profileMenu">
+            <div class="menu-info"><b id="uName"></b><span id="uEmail"></span></div>
+            <a class="menu-item plain" href="dashboard.html">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+              Dashboard
+            </a>
+            <button class="menu-item" id="logoutBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="hero">
+      <div class="p-head">
+        <div class="p-avatar" id="pAvatar">?</div>
+        <div>
+          <span class="tag">My profile</span>
+          <h1 id="pName">Loading…</h1>
+          <p id="pEmail"></p>
+          <p id="pSince" class="small" style="margin-top:4px;opacity:.8"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Full name -->
+      <div class="card">
+        <h3>Personal details</h3>
+        <p class="muted">Update the name shown on your account.</p>
+        <form id="nameForm" novalidate>
+          <label class="lbl" for="pnName">Full name</label>
+          <input class="input" id="pnName" type="text" maxlength="100" autocomplete="name" />
+          <p class="form-error" id="errName" role="alert"></p>
+          <button class="btn" id="nameBtn" type="submit">Save name</button>
+        </form>
+      </div>
+
+      <!-- Email -->
+      <div class="card">
+        <h3>Email address</h3>
+        <p class="muted">A code is sent to your <b>new</b> email to verify it.</p>
+        <form id="emailForm" novalidate autocomplete="off">
+          <label class="lbl" for="peCur">Current email</label>
+          <input class="input" id="peCur" type="email" readonly />
+          <label class="lbl" for="peNew">New email</label>
+          <input class="input" id="peNew" type="email" placeholder="new@example.com" autocomplete="off" />
+          <label class="lbl" for="pePass">Your password</label>
+          <div class="pass-wrap">
+            <input class="input" id="pePass" type="password" placeholder="Confirm it's you" autocomplete="current-password" />
+            <button type="button" class="pass-toggle" data-target="pePass" aria-label="Show password"></button>
+          </div>
+          <p class="form-error" id="errEmail" role="alert"></p>
+          <button class="btn" id="emailBtn" type="submit">Send verification code</button>
+        </form>
+      </div>
+
+      <!-- Password -->
+      <div class="card">
+        <h3>Password</h3>
+        <p class="muted">Use a strong password you don't use anywhere else.</p>
+        <form id="passForm" novalidate autocomplete="off">
+          <label class="lbl" for="ppCur">Current password</label>
+          <div class="pass-wrap">
+            <input class="input" id="ppCur" type="password" maxlength="100" autocomplete="current-password" />
+            <button type="button" class="pass-toggle" data-target="ppCur" aria-label="Show password"></button>
+          </div>
+          <div class="row-links">
+            <span></span>
+            <button type="button" class="link" id="fpBtn">Forgot password?</button>
+          </div>
+          <label class="lbl" for="ppNew">New password</label>
+          <div class="pass-wrap">
+            <input class="input" id="ppNew" type="password" placeholder="Minimum 8 characters" maxlength="100" autocomplete="new-password" />
+            <button type="button" class="pass-toggle" data-target="ppNew" aria-label="Show password"></button>
+          </div>
+          <div class="strength" id="strengthP" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="muted small strength-txt" id="strengthTxtP">Use 8+ characters with letters, numbers &amp; symbols.</p>
+          <label class="lbl" for="ppNew2">Confirm new password</label>
+          <div class="pass-wrap">
+            <input class="input" id="ppNew2" type="password" maxlength="100" autocomplete="new-password" />
+            <button type="button" class="pass-toggle" data-target="ppNew2" aria-label="Show password"></button>
+          </div>
+          <p class="form-error" id="errPass" role="alert"></p>
+          <button class="btn" id="passBtn" type="submit">Update password</button>
+        </form>
+      </div>
+
+      <!-- Session / danger -->
+      <div class="card">
+        <h3>Session</h3>
+        <p class="muted">You can stay logged in on <b>many devices at the same time</b>. Logout only signs out this device.</p>
+        <div class="stack">
+          <button class="btn o" id="logoutBtn2">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="card danger-zone">
+        <h3>Delete account</h3>
+        <p class="muted">This permanently deletes your account. It cannot be undone.</p>
+        <div class="stack">
+          <button class="btn o danger-o" id="delBtn">Delete my account</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="muted small foot">© <span class="yr"></span> <a class="foot-link" href="https://www.infotechfly.com/" target="_blank" rel="noopener noreferrer">Info Tech Fly</a> · <span data-app-name>ITF Meet</span></p>
+  </main>
+
+  <!-- Modal: OTP / new password / delete -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="ib modal-x" id="mClose" type="button" aria-label="Close">&times;</button>
+
+      <form id="mOtp" class="hidden" autocomplete="off" novalidate>
+        <div class="otp-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
+        </div>
+        <h2 class="center" id="mOtpTitle">Enter code</h2>
+        <p class="muted center sub" id="mOtpSub"></p>
+        <div class="otp" id="mBoxes" aria-label="6 character verification code"></div>
+        <div class="otp-meta">
+          <span>Expires in <b id="mExpiry">5:00</b></span>
+          <button type="button" class="link" id="mResend">Resend code</button>
+        </div>
+        <p class="form-error center" id="mErr" role="alert"></p>
+        <button class="btn btn-block" id="mVerify" type="submit">Verify</button>
+      </form>
+
+      <form id="mPw" class="hidden" autocomplete="off" novalidate>
+        <h2>Set new password</h2>
+        <p class="muted sub">Code verified. Choose a new password.</p>
+        <label class="lbl" for="mPass">New password</label>
+        <div class="pass-wrap">
+          <input class="input" id="mPass" type="password" placeholder="Minimum 8 characters" maxlength="100" autocomplete="new-password" />
+          <button type="button" class="pass-toggle" data-target="mPass" aria-label="Show password"></button>
+        </div>
+        <div class="strength" id="strengthM" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="muted small strength-txt" id="strengthTxtM">Use 8+ characters with letters, numbers &amp; symbols.</p>
+        <label class="lbl" for="mPass2">Confirm password</label>
+        <div class="pass-wrap">
+          <input class="input" id="mPass2" type="password" maxlength="100" autocomplete="new-password" />
+          <button type="button" class="pass-toggle" data-target="mPass2" aria-label="Show password"></button>
+        </div>
+        <p class="form-error" id="mPwErr" role="alert"></p>
+        <button class="btn btn-block" id="mPwBtn" type="submit">Update password</button>
+        <p class="muted center small" style="margin-top:12px">You'll be signed out and can login with the new password.</p>
+      </form>
+
+      <form id="mDel" class="hidden" autocomplete="off" novalidate>
+        <h2 style="color:var(--danger)">Delete account</h2>
+        <p class="muted sub">This permanently removes your account. Enter your password and type <b>DELETE</b> to confirm.</p>
+        <label class="lbl" for="mDelPass">Password</label>
+        <div class="pass-wrap">
+          <input class="input" id="mDelPass" type="password" maxlength="100" autocomplete="current-password" />
+          <button type="button" class="pass-toggle" data-target="mDelPass" aria-label="Show password"></button>
+        </div>
+        <label class="lbl" for="mDelConfirm">Type DELETE</label>
+        <input class="input" id="mDelConfirm" type="text" placeholder="DELETE" autocomplete="off" />
+        <p class="form-error" id="mDelErr" role="alert"></p>
+        <button class="btn danger btn-block" id="mDelBtn" type="submit">Delete permanently</button>
+        <button class="btn o btn-block" id="mDelCancel" type="button" style="margin-top:10px">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
