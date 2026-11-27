@@ -112,3 +112,44 @@ select.chip{appearance:auto}
   .stage.pinned .tile{flex:0 0 calc(50% - 4px);height:104px;min-height:0}
   .tb span{display:none}.notes{top:64px}
 }
+
+
+/* ===== v3: responsive meeting room ===== */
+.pre{min-height:100vh;min-height:100dvh}
+.rtop code{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt-l{flex:1}
+select.chip{max-width:170px;text-overflow:ellipsis}
+.bar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.toggles{flex-wrap:wrap}
+.m-brand{min-width:0}
+
+@media(max-width:800px){
+  .rtop{padding:0 10px}
+  .stage{overflow-y:auto}
+}
+@media(max-width:600px){
+  .rtop{gap:6px}
+  .rt-l,.rt-r{gap:6px}
+  .rtop .logo{width:26px!important;height:26px!important}
+  .rtop code{max-width:104px;padding:4px 8px;font-size:.82rem}
+  .chip{padding:5px 10px;font-size:.72rem}
+  select.chip{max-width:120px}
+  #modeTxt{display:none}
+  .bar{gap:8px;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+  .cb{min-width:44px;height:44px;padding:0 12px;border-radius:22px}
+  .pre-card{padding:26px 20px}
+  .msgs,.plist{padding:12px}
+}
+@media(max-width:400px){
+  .bar{gap:6px}
+  .cb{min-width:42px;height:42px;padding:0 10px;font-size:.78rem}
+  .rtop code{max-width:84px}
+  .rtop .logo{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .rtop{height:46px}
+  .side{inset:46px 0 0 0}
+  .bar{padding:6px 8px}
+  .cb{height:38px;min-width:40px}
+  .notes{top:54px}
+}

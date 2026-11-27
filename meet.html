@@ -1,10 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="img/Logo.png" type="image/png">
-  <title>{app} – Meeting</title>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLRMTK4S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+
+
+  <title>Join a Meeting – ITF Meet</title>
+  <meta name="description"
+    content="Join your ITF Meet video meeting from any device. Enter your name, choose your mic and camera, and connect instantly. No account required for guests." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="author" content="Info Tech Fly" />
+  <meta name="application-name" content="ITF Meet" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="apple-touch-icon" href="img/Logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ITF Meet" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Join a Meeting – ITF Meet" />
+  <meta property="og:description"
+    content="Join your ITF Meet video meeting from any device. Enter your name, choose your mic and camera, and connect instantly. No account required for guests." />
+  <meta property="og:image" content="https://meet.infotechfly.com/img/Logo.png" />
+  <meta property="og:image:alt" content="ITF Meet logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Join a Meeting – ITF Meet" />
+  <meta name="twitter:description"
+    content="Join your ITF Meet video meeting from any device. Enter your name, choose your mic and camera, and connect instantly. No account required for guests." />
+  <meta name="twitter:image" content="https://meet.infotechfly.com/img/Logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +46,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/meet.css" />
 </head>
+
 <body class="meet">
 
   <!-- 1. Pre-join -->
@@ -62,7 +96,8 @@
   <section class="room hidden" id="room">
     <header class="rtop">
       <div class="rt-l"><span class="logo" data-logo style="width:30px;height:30px"></span><code id="rCode"></code>
-        <button class="chip" id="copyLink" title="Copy meeting link">Copy link</button></div>
+        <button class="chip" id="copyLink" title="Copy meeting link">Copy link</button>
+      </div>
       <div class="rt-r">
         <select class="chip host-only hidden" id="modeSel" title="Who can join">
           <option value="open">Anyone with link</option>
@@ -85,9 +120,12 @@
         </div>
         <div class="pane" id="paneChat">
           <div class="msgs" id="msgs"></div>
-          <form class="send" id="chatForm"><input class="input" id="chatIn" placeholder="Message everyone…" maxlength="500" autocomplete="off" /><button class="btn sm">Send</button></form>
+          <form class="send" id="chatForm"><input class="input" id="chatIn" placeholder="Message everyone…"
+              maxlength="500" autocomplete="off" /><button class="btn sm">Send</button></form>
         </div>
-        <div class="pane hidden" id="panePeople"><div class="plist" id="plist"></div></div>
+        <div class="pane hidden" id="panePeople">
+          <div class="plist" id="plist"></div>
+        </div>
       </aside>
     </div>
 
@@ -107,4 +145,5 @@
   <script src="js/api.js"></script>
   <script src="js/meet.js"></script>
 </body>
+
 </html>

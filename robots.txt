@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /img/
+
+# Private / session pages: no value in search results
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /meet.html
+
+Sitemap: https://meet.infotechfly.com/sitemap.xml
