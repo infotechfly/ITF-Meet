@@ -8,5 +8,6 @@ Allow: /img/
 Disallow: /dashboard.html
 Disallow: /profile.html
 Disallow: /meet.html
+Disallow: /js/config.js
 
 Sitemap: https://meet.infotechfly.com/sitemap.xml
